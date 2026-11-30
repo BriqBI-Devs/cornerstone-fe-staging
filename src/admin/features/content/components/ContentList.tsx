@@ -1,4 +1,4 @@
-import { CalendarDays, FileText } from "lucide-react";
+import { CalendarDays, Eye, FileText, MessageCircle, Users } from "lucide-react";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
@@ -7,6 +7,13 @@ import { RowMenu } from "@/admin/components/ui/RowMenu";
 import { ContentFilters, type FilterField } from "./ContentFilters";
 import { CreateContentMenu } from "./CreateContentMenu";
 import { CATEGORIES, CONTENT, CONTENT_STATUSES, CONTENT_TYPES, DEPARTMENTS, statusSlug, type ContentStatus } from "../data";
+
+/** Sample figures until analytics is connected. */
+const STATS = [
+  { label: "Total views", value: "69", note: "All content views in the last 30 days", icon: Eye },
+  { label: "Employee reach", value: "45%", note: "Employees who viewed any content", icon: Users },
+  { label: "Engagement rate", value: "8%", note: "Viewers who liked or commented", icon: MessageCircle },
+];
 
 /** Status shows as coloured text, not a badge. */
 const STATUS_STYLE: Record<ContentStatus, string> = {
@@ -48,6 +55,19 @@ export function ContentList() {
 
   return (
     <div>
+      <dl className="mb-6 grid gap-4 sm:grid-cols-3">
+        {STATS.map(({ label, value, note, icon: Icon }) => (
+          <div key={label} className="rounded-lg border border-brand-navy/20 bg-white px-4 py-3.5">
+            <dt className="flex items-center justify-between gap-3 text-xs font-semibold">
+              {label}
+              <Icon className="size-4 shrink-0 text-admin-muted" aria-hidden="true" />
+            </dt>
+            <dd className="mt-1 text-2xl font-bold">{value}</dd>
+            <dd className="mt-1 text-xs text-admin-muted">{note}</dd>
+          </div>
+        ))}
+      </dl>
+
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <SearchInput value={query} onChange={setQuery} placeholder="Search content" className="w-full border border-admin-line bg-white sm:w-72" />
         <div className="ml-auto flex items-center gap-3">
