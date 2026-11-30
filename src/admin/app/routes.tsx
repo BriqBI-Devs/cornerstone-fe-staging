@@ -16,25 +16,12 @@ export const adminRoutes: RouteObject = {
     { index: true, element: <Navigate to={`/admin/${DEFAULT_ADMIN_PAGE}`} replace /> },
 
     {
-      path: "company-culture",
+      path: "content",
       element: <AdminPage />,
       children: [
-        { path: "content", ...page(() => import("../pages/company-culture/ContentPage")) },
-        { path: "categories", ...page(() => import("../pages/company-culture/CategoriesPage")) },
+        { path: "content", ...page(() => import("../pages/content/ContentPage")) },
+        { path: "categories", ...page(() => import("../pages/content/CategoriesPage")) },
       ],
-    },
-    {
-      path: "news",
-      element: <AdminPage />,
-      children: [
-        { path: "content", ...page(() => import("../pages/news/ContentPage")) },
-        { path: "categories", ...page(() => import("../pages/news/CategoriesPage")) },
-      ],
-    },
-    {
-      path: "events",
-      element: <AdminPage />,
-      children: [{ index: true, ...page(() => import("../pages/events/EventsPage")) }],
     },
     {
       path: "alerts",
@@ -44,9 +31,20 @@ export const adminRoutes: RouteObject = {
     {
       path: "policies-resources",
       element: <AdminPage />,
+      children: [{ index: true, ...page(() => import("../pages/policies-resources/CategoriesPage")) }],
+    },
+    {
+      path: "audiences",
+      element: <AdminPage />,
+      children: [{ index: true, ...page(() => import("../pages/audiences/AudiencesPage")) }],
+    },
+    {
+      path: "newsletters",
+      element: <AdminPage />,
       children: [
-        { path: "categories", ...page(() => import("../pages/policies-resources/CategoriesPage")) },
-        { path: "links", ...page(() => import("../pages/policies-resources/LinksPage")) },
+        { path: "newsletters", ...page(() => import("../pages/newsletters/NewslettersPage")) },
+        { path: "categories", ...page(() => import("../pages/newsletters/CategoriesPage")) },
+        { path: "templates", ...page(() => import("../pages/newsletters/TemplatesPage")) },
       ],
     },
     {
@@ -66,6 +64,11 @@ export const adminRoutes: RouteObject = {
       ],
     },
     {
+      path: "home-layout",
+      element: <AdminPage />,
+      children: [{ index: true, ...page(() => import("../pages/home-layout/HomeLayoutPage")) }],
+    },
+    {
       path: "apps-and-links",
       element: <AdminPage />,
       children: [
@@ -74,9 +77,31 @@ export const adminRoutes: RouteObject = {
       ],
     },
     {
+      path: "topics",
+      element: <AdminPage />,
+      children: [
+        { index: true, ...page(() => import("../pages/topics/TopicsPage")) },
+        // The same page the site shows for a topic.
+        { path: ":topic", ...page(async () => ({ default: (await import("../../pages/topics/TopicPage")).TopicPage })) },
+      ],
+    },
+    {
+      path: "users",
+      element: <AdminPage />,
+      children: [
+        { path: "users", ...page(() => import("../pages/users/UsersPage")) },
+        { path: "sessions", ...page(() => import("../pages/users/SessionsPage")) },
+        { path: "export-history", ...page(() => import("../pages/users/ExportHistoryPage")) },
+      ],
+    },
+    {
       path: "application",
       element: <AdminPage />,
-      children: [{ path: "profile-fields", ...page(() => import("../pages/application/ProfileFieldsPage")) }],
+      children: [
+        { path: "people", ...page(() => import("../pages/application/PeoplePage")) },
+        { path: "pages", ...page(() => import("../pages/application/PageHeadersPage")) },
+        { path: "general", ...page(() => import("../pages/application/GeneralPage")) },
+      ],
     },
 
     // Everything else in the sitemap: header plus the "awaiting backend requirements" placeholder.

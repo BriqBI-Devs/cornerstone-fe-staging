@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { EventItem } from "../../types";
 
 const MAX_AUTHORS_SHOWN = 4;
@@ -31,9 +32,9 @@ export function EventAbout({ event }: { event: EventItem }) {
 
       <div className="mt-[22px] flex flex-wrap gap-2">
         {event.topics.map((topic) => (
-          <span key={topic} className="rounded-lg bg-ev-tile px-3 py-[5px] text-xs font-semibold text-ev-ink-soft">
+          <Link key={topic} to={`/topics/${encodeURIComponent(topic)}`} className="rounded-lg bg-ev-tile px-3 py-[5px] text-xs font-semibold text-ev-ink-soft hover:text-ev-link hover:underline">
             {topic}
-          </span>
+          </Link>
         ))}
       </div>
 

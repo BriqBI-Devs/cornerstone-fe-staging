@@ -13,34 +13,29 @@ export const ADMIN_NAV: AdminNavSection[] = [
         title: "Content",
         items: [
           {
-            id: "company-culture",
-            label: "Company + Culture",
+            id: "content",
+            label: "Content",
             tabs: [
               { id: "content", label: "Content" },
               { id: "categories", label: "Categories" },
             ],
           },
-          {
-            id: "news",
-            label: "News",
-            tabs: [
-              { id: "content", label: "Content" },
-              { id: "categories", label: "Categories" },
-            ],
-          },
-          { id: "events", label: "Events" },
+          // The same page as Content, opened on Pending approval (like Simpplr's /manage/content?status=...).
+          { id: "onboarding-content", label: "Onboarding content", to: "/admin/content/content?status=pending-approval" },
         ],
       },
       {
         title: "Features",
         items: [
           { id: "departments", label: "Departments" },
+          { id: "policies-resources", label: "Policies + Resources" },
           {
-            id: "policies-resources",
-            label: "Policies + Resources",
+            id: "newsletters",
+            label: "Newsletters",
             tabs: [
+              { id: "newsletters", label: "Newsletters" },
               { id: "categories", label: "Categories" },
-              { id: "links", label: "Ticket link" },
+              { id: "templates", label: "Templates" },
             ],
           },
           { id: "polls", label: "Polls" },
@@ -59,7 +54,8 @@ export const ADMIN_NAV: AdminNavSection[] = [
             id: "application",
             label: "Application",
             tabs: [
-              { id: "profile-fields", label: "Profile fields" },
+              { id: "people", label: "People" },
+              { id: "pages", label: "Pages" },
               { id: "general", label: "General" },
             ],
           },
@@ -80,6 +76,7 @@ export const ADMIN_NAV: AdminNavSection[] = [
               { id: "primary-and-link-colors", label: "Primary + link colors" },
             ],
           },
+          { id: "home-layout", label: "Home layout", badge: "Live editor" },
           {
             id: "apps-and-links",
             label: "Apps + links",
@@ -88,14 +85,22 @@ export const ADMIN_NAV: AdminNavSection[] = [
               { id: "links", label: "Links" },
             ],
           },
+          { id: "topics", label: "Topics" },
         ],
       },
       {
         title: "Users + groups",
         items: [
-          { id: "access-control", label: "Access control" },
           { id: "audiences", label: "Audiences" },
-          { id: "users", label: "Users" },
+          {
+            id: "users",
+            label: "Users",
+            tabs: [
+              { id: "users", label: "Users" },
+              { id: "sessions", label: "Sessions" },
+              { id: "export-history", label: "Export history" },
+            ],
+          },
         ],
       },
     ],
