@@ -15,7 +15,8 @@ import { NewsPage } from "../pages/news/NewsPage";
 import { OrgChartPage } from "../pages/people/OrgChartPage";
 import { PeoplePage } from "../pages/people/PeoplePage";
 import { PersonProfilePage } from "../pages/people/PersonProfilePage";
-import { PoliciesResourcesPage } from "../pages/policies-resources/PoliciesResourcesPage";
+import { TopicPage } from "../pages/topics/TopicPage";
+import { PoliciesResourcesPage }from "../pages/policies-resources/PoliciesResourcesPage";
 import { PolicyCategoryPage } from "../pages/policies-resources/PolicyCategoryPage";
 
 const COMING_SOON_ROUTES: { path: string; title: string }[] = [
@@ -40,6 +41,7 @@ export const router = createBrowserRouter([
       { path: "news/:id", element: <NewsDetailPage /> },
       { path: "favorites", element: <FavoritesPage /> },
       { path: "departments", element: <DepartmentsPage /> },
+      { path: "topics/:topic", element: <TopicPage /> },
       ...COMING_SOON_ROUTES.map((route) => ({
         path: `/${route.path}`,
         element: <ComingSoonPage title={route.title} />,

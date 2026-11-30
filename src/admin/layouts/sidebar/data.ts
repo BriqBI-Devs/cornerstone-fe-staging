@@ -85,6 +85,7 @@ export const ADMIN_NAV: AdminNavSection[] = [
               { id: "links", label: "Links" },
             ],
           },
+          { id: "topics", label: "Topics" },
         ],
       },
       {

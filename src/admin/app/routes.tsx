@@ -77,6 +77,15 @@ export const adminRoutes: RouteObject = {
       ],
     },
     {
+      path: "topics",
+      element: <AdminPage />,
+      children: [
+        { index: true, ...page(() => import("../pages/topics/TopicsPage")) },
+        // The same page the site shows for a topic.
+        { path: ":topic", ...page(async () => ({ default: (await import("../../pages/topics/TopicPage")).TopicPage })) },
+      ],
+    },
+    {
       path: "users",
       element: <AdminPage />,
       children: [
