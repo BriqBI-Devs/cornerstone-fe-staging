@@ -86,7 +86,7 @@ export function PublicLayout() {
       <header className="bg-surface md:sticky md:top-0 md:z-30">
         {/* Phones: menu button and logo on the left, icons on the right. From sm up there is room for the date and a centred logo. */}
         <div className="flex items-center justify-between gap-2 border-b border-border px-4 pb-2 pt-3 text-[11px] text-brand-navy/65 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:px-8 md:pt-4 md:text-xs">
-          <span className="hidden truncate sm:block">{dateAndWeather}</span>
+          <span className="hidden truncate sm:block sm:text-sm">{dateAndWeather}</span>
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
