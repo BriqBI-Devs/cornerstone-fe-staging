@@ -136,7 +136,7 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
             setDraft(initial);
             setEditMode(true);
           }}
-          className="group fixed bottom-4 right-4 z-50 flex items-center gap-2.5 rounded-full bg-brand-navy py-1.5 pl-1.5 pr-5 text-[13px] font-semibold text-white shadow-xl transition-colors hover:bg-brand-navy/90"
+          className="group fixed bottom-4 right-4 z-50 hidden items-center gap-2.5 min-[1300px]:flex rounded-full bg-brand-navy py-1.5 pl-1.5 pr-5 text-[13px] font-semibold text-white shadow-xl transition-colors hover:bg-brand-navy/90"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 transition-colors group-hover:bg-white/25">
             <Pencil className="h-4 w-4" />
