@@ -12,7 +12,7 @@ const iconButton =
   "grid size-9 place-items-center rounded-md border border-border text-brand-link hover:border-brand-link hover:bg-brand-link/10";
 
 
-/** The list of people on the current page: avatar with job title, team, phone, email, and Teams and org chart icons. */
+/** The list of people on the current page: avatar with job title, department, phone, email, and Teams and org chart icons. */
 export function PeopleTable({ people, total }: { people: Person[]; total: number }) {
   return (
     <div>
@@ -20,7 +20,7 @@ export function PeopleTable({ people, total }: { people: Person[]; total: number
         <span>
           {total} {total === 1 ? "person" : "people"}
         </span>
-        <span>Team</span>
+        <span>Department</span>
         <span className="max-lg:hidden">Phone</span>
         <span className="max-lg:hidden">Email</span>
         <span />

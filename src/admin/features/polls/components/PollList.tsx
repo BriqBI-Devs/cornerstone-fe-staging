@@ -20,7 +20,7 @@ export function PollList() {
 
   return (
     <div>
-      <div className="mb-4 flex items-center gap-3">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
         <SearchInput value={query} onChange={setQuery} placeholder="Search polls" className="mr-auto w-full max-w-sm border border-admin-line bg-white" />
         <select
           value={status}
