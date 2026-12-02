@@ -6,7 +6,7 @@ import { SearchInput } from "@/components/ui/SearchInput";
 import { RowMenu } from "@/admin/components/ui/RowMenu";
 import { ContentFilters, type FilterField } from "./ContentFilters";
 import { CreateContentMenu } from "./CreateContentMenu";
-import { CATEGORIES, CONTENT, CONTENT_STATUSES, CONTENT_TYPES, DEPARTMENTS, statusSlug, type ContentStatus } from "../data";
+import { CATEGORIES, CONTENT, CONTENT_STATUSES, CONTENT_TYPES, contentImage, DEPARTMENTS, statusSlug, type ContentStatus } from "../data";
 
 /** Sample figures until analytics is connected. */
 const STATS = [
@@ -94,7 +94,11 @@ export function ContentList() {
       <div className="divide-y divide-admin-line">
         {items.map((item) => (
           <article key={item.id} className="flex items-center gap-4 py-5 first:pt-0 sm:gap-6">
-            <PlaceholderImage label="thumb" className="h-[60px] w-24 shrink-0 sm:h-[76px] sm:w-[140px]" />
+            {contentImage(item.id) ? (
+              <img src={contentImage(item.id)} alt="" className="h-[60px] w-24 shrink-0 rounded-md object-cover sm:h-[76px] sm:w-[140px]" />
+            ) : (
+              <PlaceholderImage label="thumb" className="h-[60px] w-24 shrink-0 sm:h-[76px] sm:w-[140px]" />
+            )}
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold">
                 <span className="text-admin-muted">{item.event ? `${item.date} · ${item.event.time}` : item.category}</span>
