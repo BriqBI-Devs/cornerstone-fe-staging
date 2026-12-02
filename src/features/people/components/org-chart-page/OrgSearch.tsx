@@ -22,7 +22,7 @@ export function OrgSearch({ onChoose }: { onChoose: (id: number) => void }) {
           if (e.key === "Enter" && found[0]) choose(found[0].id);
           if (e.key === "Escape") setQuery("");
         }}
-        placeholder="Search by name, title or team"
+        placeholder="Search by name, title or department"
         aria-label="Search people"
         autoComplete="off"
         className="h-10 w-full rounded-lg border-[1.25px] border-[#737373] bg-white px-3.5 text-sm focus-visible:outline-[3px] focus-visible:outline-offset-1 focus-visible:outline-[#0079db]"

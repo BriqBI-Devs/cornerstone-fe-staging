@@ -2,7 +2,6 @@ import { createBrowserRouter } from "react-router-dom";
 import { PublicLayout } from "../layouts/PublicLayout";
 import { adminRoutes } from "../admin";
 import { NotFound } from "../components/ui/NotFound";
-import { ComingSoonPage } from "../pages/coming-soon/ComingSoonPage";
 import { CompanyCulturePage } from "../pages/company-culture/CompanyCulturePage";
 import { DepartmentsPage } from "../pages/departments/DepartmentsPage";
 import { StoryDetailPage } from "../pages/company-culture/StoryDetailPage";
@@ -18,10 +17,6 @@ import { PersonProfilePage } from "../pages/people/PersonProfilePage";
 import { TopicPage } from "../pages/topics/TopicPage";
 import { PoliciesResourcesPage }from "../pages/policies-resources/PoliciesResourcesPage";
 import { PolicyCategoryPage } from "../pages/policies-resources/PolicyCategoryPage";
-
-const COMING_SOON_ROUTES: { path: string; title: string }[] = [
-  { path: "documents", title: "Documents" },
-];
 
 export const router = createBrowserRouter([
   {
@@ -42,10 +37,6 @@ export const router = createBrowserRouter([
       { path: "favorites", element: <FavoritesPage /> },
       { path: "departments", element: <DepartmentsPage /> },
       { path: "topics/:topic", element: <TopicPage /> },
-      ...COMING_SOON_ROUTES.map((route) => ({
-        path: `/${route.path}`,
-        element: <ComingSoonPage title={route.title} />,
-      })),
     ],
   },
   // The admin console has its own layout (no employee header or footer) and its own code under src/admin.

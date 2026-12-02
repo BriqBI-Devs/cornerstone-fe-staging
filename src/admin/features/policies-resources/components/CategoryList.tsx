@@ -13,7 +13,7 @@ export function CategoryList() {
 
   return (
     <div>
-      <div className="mb-5 flex items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <SearchInput value={query} onChange={setQuery} placeholder="Search categories" className="w-full max-w-sm border border-admin-line bg-white" />
         <Button className="h-10 shrink-0 px-4">Create category</Button>
       </div>
