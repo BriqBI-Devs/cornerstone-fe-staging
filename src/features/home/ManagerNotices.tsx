@@ -2,10 +2,20 @@ import { Megaphone, X } from "lucide-react";
 import { useState } from "react";
 import { Card } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
+import { useTileEditing } from "./tile-editor/useTileEditing";
 
 export function ManagerNotices() {
   const [dismissed, setDismissed] = useState(false);
-  if (dismissed) return null;
+  const { editing } = useTileEditing();
+  // Dismissed: employees see nothing (the card takes no space), but the layout editor shows a placeholder so admins can still find it.
+  if (dismissed) {
+    return editing ? (
+      <div className="rounded-card border-2 border-dashed border-brand-navy/20 bg-surface-subtle px-5 py-4 text-sm text-brand-navy/60">
+        <p className="font-semibold text-brand-navy">Alerts</p>
+        <p className="mt-0.5">No alerts yet. Only visible while editing the layout.</p>
+      </div>
+    ) : null;
+  }
 
   return (
     <Card className="flex items-center gap-3 border-l-4 border-l-brand-accent bg-brand-accent/10">
