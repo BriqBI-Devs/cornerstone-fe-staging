@@ -29,15 +29,16 @@ export const ADMIN_NAV: AdminNavSection[] = [
         items: [
           { id: "departments", label: "Departments" },
           { id: "policies-resources", label: "Policies + Resources" },
-          {
-            id: "newsletters",
-            label: "Newsletters",
-            tabs: [
-              { id: "newsletters", label: "Newsletters" },
-              { id: "categories", label: "Categories" },
-              { id: "templates", label: "Templates" },
-            ],
-          },
+          // TODO: Newsletters is hidden until confirmed; if not confirmed after development starts, delete its pages and features folders.
+          // {
+          //   id: "newsletters",
+          //   label: "Newsletters",
+          //   tabs: [
+          //     { id: "newsletters", label: "Newsletters" },
+          //     { id: "categories", label: "Categories" },
+          //     { id: "templates", label: "Templates" },
+          //   ],
+          // },
           { id: "polls", label: "Polls" },
           { id: "alerts", label: "Alerts" },
         ],
@@ -89,9 +90,10 @@ export const ADMIN_NAV: AdminNavSection[] = [
         ],
       },
       {
-        title: "Users + groups",
+        title: "User management",
         items: [
-          { id: "audiences", label: "Audiences" },
+          // TODO: Audiences is hidden until confirmed; if not confirmed after development starts, delete its pages and features folders.
+          // { id: "audiences", label: "Audiences" },
           {
             id: "users",
             label: "Users",

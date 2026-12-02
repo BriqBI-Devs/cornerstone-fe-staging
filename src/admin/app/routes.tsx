@@ -33,20 +33,21 @@ export const adminRoutes: RouteObject = {
       element: <AdminPage />,
       children: [{ index: true, ...page(() => import("../pages/policies-resources/CategoriesPage")) }],
     },
-    {
-      path: "audiences",
-      element: <AdminPage />,
-      children: [{ index: true, ...page(() => import("../pages/audiences/AudiencesPage")) }],
-    },
-    {
-      path: "newsletters",
-      element: <AdminPage />,
-      children: [
-        { path: "newsletters", ...page(() => import("../pages/newsletters/NewslettersPage")) },
-        { path: "categories", ...page(() => import("../pages/newsletters/CategoriesPage")) },
-        { path: "templates", ...page(() => import("../pages/newsletters/TemplatesPage")) },
-      ],
-    },
+    // TODO: Audiences and Newsletters routes are hidden until confirmed; delete them (and their pages) if not confirmed.
+    // {
+    //   path: "audiences",
+    //   element: <AdminPage />,
+    //   children: [{ index: true, ...page(() => import("../pages/audiences/AudiencesPage")) }],
+    // },
+    // {
+    //   path: "newsletters",
+    //   element: <AdminPage />,
+    //   children: [
+    //     { path: "newsletters", ...page(() => import("../pages/newsletters/NewslettersPage")) },
+    //     { path: "categories", ...page(() => import("../pages/newsletters/CategoriesPage")) },
+    //     { path: "templates", ...page(() => import("../pages/newsletters/TemplatesPage")) },
+    //   ],
+    // },
     {
       path: "polls",
       element: <AdminPage />,

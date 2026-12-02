@@ -65,5 +65,30 @@ export const CONTENT: ContentItem[] = [
   ]),
 ];
 
+// TEMP: example thumbnails by content id; swap for each item's own image once the backend exists.
+const IMAGE_BASE = "/company&culture/assets/images";
+export const CONTENT_IMAGES: Record<string, string> = {
+  "company_culture-1": "workiversaries-sep.jpg",
+  "company_culture-2": "workiversaries-5-years.jpg",
+  "company_culture-3": "welcome-september-new-hires.jpg",
+  "company_culture-4": "laura-reyes-baby-lily.jpg",
+  "company_culture-5": "september-community-digest.jpg",
+  "company_culture-6": "river-crossing-family-day.jpg",
+  "news-1": "team-meeting.jpg",
+  "news-2": "office-team.jpg",
+  "news-3": "outdoor-event.jpg",
+  "news-4": "welcome-september-new-hires.jpg",
+  "news-5": "12-foot-snowman.jpg",
+  "news-6": "river-crossing-family-day.jpg",
+  "event-1": "team-meeting.jpg",
+  "event-2": "office-team.jpg",
+  "event-3": "cultural-celebration.jpg",
+  "event-4": "team-meeting.jpg",
+  "event-5": "office-team.jpg",
+  "event-6": "welcome-september-new-hires.jpg",
+  "event-7": "river-crossing-family-day.jpg",
+};
+export const contentImage = (id: string) => (CONTENT_IMAGES[id] ? `${IMAGE_BASE}/${CONTENT_IMAGES[id]}` : undefined);
+
 /** A status as it appears in the address: "Pending approval" is "pending-approval". */
 export const statusSlug = (status: string) => status.toLowerCase().replace(/\s+/g, "-");
