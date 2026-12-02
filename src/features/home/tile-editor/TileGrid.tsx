@@ -6,6 +6,7 @@ import "react-grid-layout/css/styles.css";
 import "./tile-grid.css";
 import { cn } from "../../../lib/cn";
 import { NEW_CARD } from "./StaticCards";
+import { TileEditingContext } from "./useTileEditing";
 import { TileSettingsSidebar } from "./TileSettingsSidebar";
 
 const Grid = WidthProvider(Responsive);
@@ -50,7 +51,13 @@ function Tile({ id, contentKey, onHeight, className, children }: {
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
-    return () => observer.disconnect();
+    // The cell keeps its size when the content vanishes (e.g. a dismissed notice), so also re-measure when it is added or removed.
+    const content = new MutationObserver(measure);
+    content.observe(el, { childList: true });
+    return () => {
+      observer.disconnect();
+      content.disconnect();
+    };
   }, [id, onHeight, contentKey]);
 
   return (
@@ -82,8 +89,10 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
   // One grid row is 24px plus a 24px gap, so n rows = 48n - 24px.
   const items = ids.map((id) => {
     const item = data.layout.find((l) => l.i === id) ?? { i: id, ...tiles[id].layout, h: 1 };
-    const minH = heights[id] === undefined ? 1 : Math.ceil((heights[id] + 24) / 48);
-    return { ...item, minW: 2, minH, h: Math.max(item.h, minH), isResizable: editMode && tileOf(id).resizable !== false };
+    // A card that renders nothing (0px tall) takes no row for visitors, so the cards below move up. Edit mode keeps it.
+    const empty = !editMode && heights[id] === 0;
+    const minH = empty ? 0 : heights[id] === undefined ? 1 : Math.ceil((heights[id] + 24) / 48);
+    return { ...item, minW: 2, minH, h: empty ? 0 : Math.max(item.h, minH), isResizable: editMode && tileOf(id).resizable !== false };
   });
 
   return (
@@ -145,6 +154,7 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
         </button>
       )}
 
+      <TileEditingContext.Provider value={{ editing: editMode }}>
       <Grid
         className={cn("tile-grid", editMode && "is-editing")}
         layouts={{ lg: items, sm: items.map((item, y) => ({ ...item, x: 0, y, w: 1, minW: 1 })) }}
@@ -160,7 +170,7 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
         onResizeStop={saveLayout}
       >
         {ids.map((id) => (
-          <div key={id} className="relative">
+          <div key={id} className={cn("relative", !editMode && heights[id] === 0 && "invisible pointer-events-none")}>
             <Tile
               id={id}
               contentKey={JSON.stringify(contentOf(id))}
@@ -193,6 +203,7 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
           </div>
         ))}
       </Grid>
+      </TileEditingContext.Provider>
 
       {settingsFor && (
         <TileSettingsSidebar
