@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Eye, EyeOff, Pencil, Plus, Trash2 } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { Responsive, WidthProvider, type Layout } from "react-grid-layout/legacy";
 import "react-grid-layout/css/styles.css";
@@ -25,8 +25,12 @@ export type TileDef = {
 
 export type TileSet = Record<string, TileDef>;
 
-/** Everything the editor saves: where each card sits, and the edited title and links of each card. */
-export type TileGridData = { layout: Layout; content: Record<string, TileContent> };
+/** Everything the editor saves: card positions, edited titles and links, and which cards are hidden. */
+export type TileGridData = { layout: Layout; content: Record<string, TileContent>; hidden?: string[] };
+
+// Hidden cards are stored as a list of ids.
+const withoutId = (ids: string[] = [], id: string) => ids.filter((other) => other !== id);
+const toggleId = (ids: string[] = [], id: string) => (ids.includes(id) ? withoutId(ids, id) : [...ids, id]);
 
 const cardButton =
   "flex h-8 items-center justify-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-xs font-semibold text-brand-navy shadow-card hover:bg-surface-subtle";
@@ -67,19 +71,28 @@ function Tile({ id, contentKey, onHeight, className, children }: {
   );
 }
 
-/** Cards users can drag, resize, edit and add to in edit mode; `onSave` gets the data when they press Save. */
+/** Cards users can drag, resize, edit and add to in edit mode; `onSave` gets the data when they press Publish. */
 export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: TileGridData; onSave: (data: TileGridData) => void }) {
   // The admin "Home layout" page links here with ?editLayout=1 to open straight into editing.
   const [searchParams] = useSearchParams();
   const [editMode, setEditMode] = useState(searchParams.get("editLayout") === "1");
-  // Edits stay in `draft` until Save, so nothing is stored automatically.
+  // Edits stay in `draft` until Publish, so nothing is stored automatically.
   const [draft, setDraft] = useState(initial);
   const data = editMode ? draft : initial;
   const [settingsFor, setSettingsFor] = useState<string | null>(null);
   const [heights, setHeights] = useState<Record<string, number>>({});
   const onHeight = useCallback((id: string, px: number) => setHeights((h) => (h[id] === px ? h : { ...h, [id]: px })), []);
 
-  const ids = [...Object.keys(tiles), ...data.layout.map((item) => item.i).filter((id) => id.startsWith(CUSTOM))];
+  const isHidden = (id: string) => data.hidden?.includes(id) ?? false;
+  // Hidden cards are left out for visitors; edit mode still lists them so they can be shown again.
+  const ids = [...Object.keys(tiles), ...data.layout.map((item) => item.i).filter((id) => id.startsWith(CUSTOM))].filter((id) => editMode || !isHidden(id));
+  const toggleHidden = (id: string) => setDraft((d) => ({ ...d, hidden: toggleId(d.hidden, id) }));
+  const deleteCard = (id: string) =>
+    setDraft(({ layout, content: { [id]: _removed, ...content }, hidden }) => ({
+      layout: layout.filter((item) => item.i !== id),
+      content,
+      hidden: withoutId(hidden, id),
+    }));
   const tileOf = (id: string) => tiles[id] ?? NEW_CARD;
   const contentOf = (id: string) => ({ ...tileOf(id).content, ...data.content[id] }) as TileContent;
 
@@ -99,7 +112,7 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
     <>
       {editMode ? (
         <aside
-          title="Drag cards to move them and pull their edges to resize. Changes are kept only when you save."
+          title="Drag cards to move them and pull their edges to resize. Changes are kept only when you publish."
           className="fixed bottom-4 left-1/2 z-40 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-1 rounded-full border border-border bg-surface py-1.5 pl-4 pr-1.5 text-[13px] font-semibold text-brand-navy shadow-xl"
         >
           <span className="mr-2 flex items-center gap-2 whitespace-nowrap">
@@ -108,7 +121,10 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
           </span>
           <button
             type="button"
-            onClick={() => setDraft((s) => ({ ...s, layout: [...s.layout, { i: CUSTOM + Date.now(), x: 0, y: 9999, w: 3, h: 1 }] }))}
+            onClick={() => {
+              setDraft((s) => ({ ...s, layout: [...s.layout, { i: CUSTOM + Date.now(), x: 0, y: 9999, w: 3, h: 1 }] }));
+              setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }), 100);
+            }}
             className="flex items-center gap-1 rounded-full px-3 py-1.5 transition-colors hover:bg-surface-subtle"
           >
             <Plus className="h-4 w-4" />
@@ -124,18 +140,21 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
           >
             Reset
           </button>
-          <button type="button" onClick={() => setEditMode(false)} className="rounded-full px-3 py-1.5 transition-colors hover:bg-surface-subtle">
-            Cancel
+          <button type="button" onClick={() => confirm("Discard unpublished changes?") && setEditMode(false)} className="rounded-full px-3 py-1.5 transition-colors hover:bg-surface-subtle">
+            Discard
           </button>
           <button
             type="button"
             onClick={() => {
-              onSave(draft);
+              if (!confirm("Publish these changes to the home page?")) return;
+              // Delete saved content (title and links) of removed custom cards, so none is left behind in storage.
+              const content = Object.entries(draft.content).filter(([id]) => !id.startsWith(CUSTOM) || draft.layout.some((item) => item.i === id));
+              onSave({ ...draft, content: Object.fromEntries(content) });
               setEditMode(false);
             }}
             className="rounded-full bg-brand-navy px-4 py-1.5 text-white transition-colors hover:bg-brand-navy/90"
           >
-            Save
+            Publish
           </button>
         </aside>
       ) : (
@@ -175,13 +194,17 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
               id={id}
               contentKey={JSON.stringify(contentOf(id))}
               onHeight={onHeight}
-              className={cn(editMode && "rounded-card ring-2 ring-dashed ring-brand-link/40")}
+              className={cn(editMode && "rounded-card ring-2 ring-dashed ring-brand-link/40", editMode && isHidden(id) && "opacity-40")}
             >
               {tileOf(id).render(contentOf(id))}
             </Tile>
 
             {editMode && (
               <div className="rgl-no-drag absolute right-2 top-2 z-10 flex gap-1.5">
+                <button type="button" onClick={() => toggleHidden(id)} className={cardButton}>
+                  {isHidden(id) ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                  {isHidden(id) ? "Show" : "Hide"}
+                </button>
                 {tileOf(id).content && (
                   <button type="button" onClick={() => setSettingsFor(id)} className={cardButton}>
                     <Pencil className="h-3.5 w-3.5" />
@@ -192,7 +215,7 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
                   <button
                     type="button"
                     aria-label="Delete card"
-                    onClick={() => setDraft((s) => ({ ...s, layout: s.layout.filter((item) => item.i !== id) }))}
+                    onClick={() => confirm("Delete this card?") && deleteCard(id)}
                     className={cn(cardButton, "w-8 px-0 hover:text-red-600")}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
