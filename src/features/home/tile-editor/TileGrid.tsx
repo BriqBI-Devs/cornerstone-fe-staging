@@ -108,7 +108,10 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
           </span>
           <button
             type="button"
-            onClick={() => setDraft((s) => ({ ...s, layout: [...s.layout, { i: CUSTOM + Date.now(), x: 0, y: 9999, w: 3, h: 1 }] }))}
+            onClick={() => {
+              setDraft((s) => ({ ...s, layout: [...s.layout, { i: CUSTOM + Date.now(), x: 0, y: 9999, w: 3, h: 1 }] }));
+              setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }), 100);
+            }}
             className="flex items-center gap-1 rounded-full px-3 py-1.5 transition-colors hover:bg-surface-subtle"
           >
             <Plus className="h-4 w-4" />
@@ -124,13 +127,15 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
           >
             Reset
           </button>
-          <button type="button" onClick={() => setEditMode(false)} className="rounded-full px-3 py-1.5 transition-colors hover:bg-surface-subtle">
+          <button type="button" onClick={() => confirm("Discard unsaved changes?") && setEditMode(false)} className="rounded-full px-3 py-1.5 transition-colors hover:bg-surface-subtle">
             Cancel
           </button>
           <button
             type="button"
             onClick={() => {
-              onSave(draft);
+              // Delete saved content (title and links) of removed custom cards, so none is left behind in storage.
+              const content = Object.entries(draft.content).filter(([id]) => !id.startsWith(CUSTOM) || draft.layout.some((item) => item.i === id));
+              onSave({ ...draft, content: Object.fromEntries(content) });
               setEditMode(false);
             }}
             className="rounded-full bg-brand-navy px-4 py-1.5 text-white transition-colors hover:bg-brand-navy/90"
@@ -192,7 +197,7 @@ export function TileGrid({ tiles, initial, onSave }: { tiles: TileSet; initial: 
                   <button
                     type="button"
                     aria-label="Delete card"
-                    onClick={() => setDraft((s) => ({ ...s, layout: s.layout.filter((item) => item.i !== id) }))}
+                    onClick={() => confirm("Delete this card?") && setDraft(({ layout, content: { [id]: _removed, ...content } }) => ({ layout: layout.filter((item) => item.i !== id), content }))}
                     className={cn(cardButton, "w-8 px-0 hover:text-red-600")}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
