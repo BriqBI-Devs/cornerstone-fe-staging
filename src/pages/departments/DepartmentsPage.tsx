@@ -8,6 +8,7 @@ const DESIGNS = [
   { id: 2, name: "Directory table", description: "Departments and team leads in a table. Each opens its own page with one card holding the description and team lead." },
   { id: 3, name: "Side by side", description: "The department list on the left and the selected department on the right, all on one screen." },
   { id: 4, name: "Expanding list", description: "One simple list. Each department opens in place to show more." },
+  { id: 5, name: "Sentence list", description: "Each department reads as one sentence with its lead's photo. Each opens its own page with the team lead beside the description." },
 ];
 
 export function DepartmentsPage() {
@@ -15,7 +16,7 @@ export function DepartmentsPage() {
     <div className="flex flex-col gap-8 pb-8">
       <PageHeaderBanner
         title="Departments"
-        description="Four layout options for review. Open each one to compare them. All names, people and descriptions in them are sample content."
+        description="Five layout options for review. Open each one to compare them. All names, people and descriptions in them are sample content."
       />
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
