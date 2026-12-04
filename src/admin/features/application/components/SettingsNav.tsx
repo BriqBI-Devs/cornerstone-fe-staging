@@ -9,7 +9,7 @@ export function SettingsNav({
   onSelect: (id: string) => void;
 }) {
   return (
-    <nav className="flex gap-4 md:flex-col md:gap-1" aria-label="Settings options">
+    <nav className="flex flex-wrap content-start gap-1 md:flex-col md:flex-nowrap" aria-label="Settings options">
       {options.map(({ id, label }) => (
         <button
           key={id}

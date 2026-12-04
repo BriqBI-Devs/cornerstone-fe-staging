@@ -1,4 +1,4 @@
-import { ChevronRight, Plus, X, type LucideIcon } from "lucide-react";
+import { ArrowRight, Plus, X, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 
@@ -24,8 +24,11 @@ export function CreateDialog({ label, question, groups, onCreate }: CreateDialog
   const titleId = useId();
 
   useEffect(() => {
-    if (open) dialog.current?.showModal();
-    else dialog.current?.close();
+    if (open) {
+      dialog.current?.showModal();
+      // Start on the box itself, so the close button is not ringed before anyone uses the keyboard.
+      dialog.current?.focus();
+    } else dialog.current?.close();
   }, [open]);
 
   return (
@@ -38,28 +41,29 @@ export function CreateDialog({ label, question, groups, onCreate }: CreateDialog
       <dialog
         ref={dialog}
         aria-labelledby={titleId}
+        tabIndex={-1}
         onClose={() => setOpen(false)}
         // A click on the dimmed area around the box lands on the dialog itself.
         onClick={(event) => event.target === event.currentTarget && setOpen(false)}
-        className="m-auto w-[min(600px,calc(100vw-32px))] rounded-xl bg-white p-0 text-brand-navy shadow-2xl backdrop:bg-brand-navy/50"
+        className="m-auto w-[min(580px,calc(100vw-32px))] rounded-2xl bg-white p-0 text-brand-navy outline-none shadow-[0_24px_64px_-16px_rgba(23,35,59,0.35)] backdrop:bg-brand-navy/40"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-admin-line px-5 py-5 sm:px-7">
+        <div className="flex items-start justify-between gap-4 px-5 pb-5 pt-6 sm:px-7">
           <div>
-            <h2 id={titleId} className="text-xl font-bold">
+            <h2 id={titleId} className="text-xl font-bold tracking-[-0.01em]">
               {label}
             </h2>
-            <p className="mt-1 text-sm text-admin-muted">{question}</p>
+            <p className="mt-1 text-[15px] text-admin-muted">{question}</p>
           </div>
-          <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="-mr-2 grid size-9 place-items-center rounded-lg text-admin-muted hover:bg-admin-hover hover:text-brand-navy">
-            <X className="size-5" aria-hidden="true" />
+          <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="-mr-2 -mt-1 grid size-8 shrink-0 place-items-center rounded-full text-admin-muted hover:bg-admin-hover hover:text-brand-navy">
+            <X className="size-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="space-y-5 px-5 py-5 sm:px-7 sm:py-6">
+        <div className="divide-y divide-admin-line border-t border-admin-line">
           {groups.map(({ title, options }) => (
-            <section key={title ?? "all"}>
-              {title && <h3 className="mb-2.5 text-sm font-bold">{title}</h3>}
-              <ul className="space-y-3">
+            <section key={title ?? "all"} className="px-2 py-4 sm:px-3">
+              {title && <h3 className="px-3 pb-1.5 text-[13px] font-semibold text-admin-muted sm:px-4">{title}</h3>}
+              <ul>
                 {options.map(({ id, label, hint, icon: Icon }) => (
                   <li key={id}>
                     <button
@@ -68,16 +72,14 @@ export function CreateDialog({ label, question, groups, onCreate }: CreateDialog
                         setOpen(false);
                         onCreate?.(id);
                       }}
-                      className="group flex w-full items-center gap-4 rounded-lg border border-admin-line p-4 text-left transition-colors hover:border-brand-navy hover:bg-admin-soft sm:p-5"
+                      className="group flex w-full items-start gap-4 rounded-xl px-3 py-4 sm:px-4 text-left outline-none transition-colors hover:bg-admin-hover focus-visible:bg-admin-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-link"
                     >
-                      <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-admin-hover group-hover:bg-brand-navy group-hover:text-white">
-                        <Icon className="size-6 stroke-[1.5]" aria-hidden="true" />
-                      </span>
+                      <Icon className="mt-0.5 size-6 shrink-0 stroke-[1.6] text-admin-muted group-hover:text-brand-navy" aria-hidden="true" />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-base font-bold">{label}</span>
-                        <span className="mt-0.5 block text-sm text-admin-muted">{hint}</span>
+                        <span className="block text-base font-semibold leading-6">{label}</span>
+                        <span className="mt-0.5 block text-sm leading-5 text-admin-muted">{hint}</span>
                       </span>
-                      <ChevronRight className="size-5 shrink-0 text-admin-faint group-hover:text-brand-navy" aria-hidden="true" />
+                      <ArrowRight className="mt-1 size-4 shrink-0 -translate-x-1 opacity-0 transition-[opacity,transform] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100" aria-hidden="true" />
                     </button>
                   </li>
                 ))}

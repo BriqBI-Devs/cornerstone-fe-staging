@@ -45,15 +45,14 @@ export function TopNav({ drawerOpen, onToggleDrawer }: TopNavProps) {
       </Link>
 
       {/* No room for search on phones; below the desktop width it takes whatever is left between the logo and the tools. */}
-      <label className="flex h-10 min-w-0 flex-1 max-sm:hidden min-[961px]:flex-[0_1_480px] items-center gap-2.5 rounded-[10px] border border-[#e9eaee] bg-admin-soft px-3.5 text-admin-faint focus-within:border-brand-link focus-within:bg-white">
-        <Search className="size-[18px] shrink-0" aria-hidden="true" />
+      <label className="group flex h-11 min-w-0 flex-1 cursor-text items-center gap-3 rounded-xl border border-[#e3e6ee] bg-white pl-3.5 pr-3 transition-colors duration-200 hover:border-[#cbd1df] focus-within:border-[#b9c0d1] max-sm:hidden min-[961px]:flex-[0_1_500px]">
+        <Search className="size-[17px] shrink-0 text-admin-muted transition-[color,transform] duration-200 group-focus-within:-rotate-6 group-focus-within:scale-110 group-focus-within:text-brand-navy motion-reduce:transform-none" aria-hidden="true" />
         <input
-          type="text"
-          placeholder="Search Cornerstone…"
+          type="search"
+          placeholder="Find people, news, policies…"
           aria-label="Search Cornerstone"
-          className="w-full bg-transparent text-sm text-brand-navy outline-none placeholder:text-admin-faint"
-        />
-      </label>
+          className="w-full min-w-0 bg-transparent text-sm text-brand-navy caret-brand-accent outline-none placeholder:text-admin-muted [&::-webkit-search-cancel-button]:cursor-pointer [&::-webkit-search-cancel-button]:grayscale"
+        />      </label>
 
       <div className="flex shrink-0 items-center justify-end gap-1 md:gap-4 min-[961px]:flex-1">
         <div ref={appsRef} className="relative flex h-9 w-9 items-center justify-center">
