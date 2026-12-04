@@ -70,7 +70,8 @@
   /* ---------- Shared page parts ---------- */
   .list-tools { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
   .count { font-size: 13.5px; color: var(--t60); }
-  .find { display: flex; align-items: center; gap: 8px; width: min(320px, 100%); padding: 8px 16px; border-radius: 999px; background: var(--subtle); }
+  .find { display: flex; align-items: center; gap: 8px; width: min(320px, 100%); padding: 10px 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; transition: border-color .15s; }
+  .find:focus-within { border-color: var(--navy); }
   .find svg { width: 15px; height: 15px; color: var(--t55); flex: none; }
   .find input { width: 100%; border: 0; outline: 0; background: transparent; font: 400 14px "Inter", sans-serif; color: var(--navy); }
   .find input::placeholder { color: var(--t55); }
@@ -89,38 +90,52 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--navy); border-radius: 8px; font-size: 13.5px; font-weight: 700; white-space: nowrap; transition: background .15s, color .15s; }
   .btn:hover { background: var(--navy); color: #fff; }
 
-  /* ---------- Design 5: two relaxed columns, then an article-style department page ---------- */
-  .teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 96px; margin: 0; padding: 20px 0 48px; list-style: none; }
-  .team { position: relative; display: flex; align-items: flex-start; gap: 28px; padding: 28px 0; }
-  .team:nth-child(even) { top: 56px; }
-  .team > .av { flex: none; width: 112px; height: 112px; font-size: 32px; border-radius: 50% 50% 50% 8px; }
-  .team h3 { font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: 700; line-height: 1.25; }
-  .team h3 a::after { content: ""; position: absolute; inset: 0; }
-  .team:hover h3 a { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-  .team p { margin-top: 10px; font-size: 15.5px; line-height: 1.75; color: var(--t75); }
-  .team .led { margin-top: 12px; font-size: 13.5px; color: var(--t60); }
-  .team .led b { font-weight: 700; color: var(--navy); }
+  /* ---------- Design 5: one plain sentence per department, then a split department page ---------- */
+  .says { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+  .say { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 24px; padding: 26px 14px; border-bottom: 1px solid var(--border); transition: background .15s; }
+  .say:hover, .say:focus-within { background: var(--subtle); }
+  .say h3 { font-size: clamp(20px, 1.8vw, 25px); letter-spacing: -0.012em; font-weight: 400; line-height: 1.6; color: var(--t60); }
+  .say h3 a, .say h3 b { font-weight: 600; color: var(--navy); }
+  .say h3 a { font-size: 1.16em; font-weight: 700; } /* the department's name leads the sentence */
+  .say h3 i { font-style: normal; }
+  .say h3 .pair { white-space: nowrap; } /* the photo never parts from the name */
+  .say h3 a::after { content: ""; position: absolute; inset: 0; }
+  .say h3 .av { display: inline-grid; width: 42px; height: 42px; margin: -6px 8px -3px 4px; vertical-align: middle; font-size: 13px; }
+  .say p { max-width: 78ch; margin-top: 8px; font-size: 15.5px; line-height: 1.6; color: var(--t75); }
+  .say .go { justify-self: end; font-size: 20px; color: var(--t45); }
+  .say:hover .go { color: var(--navy); }
 
-  .story { max-width: 760px; margin: 0 auto; padding-top: 12px; }
-  .back { font-size: 13.5px; font-weight: 600; color: var(--link); }
-  .back:hover, .also a:hover { text-decoration: underline; }
-  .story h1 { margin-top: 32px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.15; }
-  .story .lede { margin-top: 16px; font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-style: italic; line-height: 1.6; color: var(--t75); }
-  .story .lede::after { content: ""; display: block; width: 64px; height: 4px; margin: 28px 0 32px; background: var(--yellow); }
-  .story .about { max-width: none; font-size: 17px; line-height: 1.85; }
-  .signed { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 40px; padding: 22px 26px; border-radius: 16px; background: var(--subtle); }
-  .signed .av { flex: none; width: 80px; height: 80px; font-size: 24px; }
-  .signed div { flex: 1; min-width: 180px; }
-  .signed b { display: block; margin-top: 2px; font-size: 17px; }
-  .signed small { display: block; font-size: 13px; color: var(--t60); }
-  .signed .btn { background: #fff; }
-  .signed .btn:hover { background: var(--navy); }
-  .also { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); }
-  .also h2 { font-size: 13px; font-weight: 700; color: var(--t60); }
-  .also p { margin-top: 10px; font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 2; }
-  .also p a { display: inline-block; margin-right: 26px; }
-  .also .all { display: inline-block; margin-top: 12px; font-size: 13.5px; font-weight: 600; color: var(--link); }
-  .story .note { margin-top: 32px; }
+  /* Department page: name and summary, then the story with the team lead beside it. */
+  .hero-in, .dept, .more { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 72px; }
+  .hero-in { max-width: 1280px; margin: 0 auto; padding: 32px 32px 36px; }
+  .hero-in > * { grid-column: 1; }
+  .back { justify-self: start; font-size: 13.5px; font-weight: 600; color: var(--link); }
+  .back:hover { text-decoration: underline; }
+  .hero h1 { margin-top: 24px; font-size: clamp(34px, 4.8vw, 58px); font-weight: 700; letter-spacing: -0.022em; line-height: 1.2; }
+  .hero .lede { max-width: 60ch; margin-top: 12px; font-size: 18px; line-height: 1.65; color: var(--t75); }
+
+  .is-detail .page { padding-top: 0; }
+  .dept { align-items: start; padding-top: 36px; border-top: 1px solid var(--border); }
+  .dept h2, .more h2 { margin-bottom: 14px; font-size: 19px; font-weight: 600; }
+  .story .about { max-width: 66ch; font-size: 17.5px; line-height: 1.8; color: var(--t75); }
+  .story .about p + p { margin-top: 14px; }
+
+  .side { display: grid; grid-template-columns: 80px minmax(0, 1fr); column-gap: 18px; align-items: center; padding: 26px; border-radius: 12px; background: var(--subtle); }
+  .side h2 { grid-column: 1 / -1; }
+  .side .av { grid-row: span 2; width: 80px; height: 80px; font-size: 23px; }
+  .side b { align-self: end; font-size: 20px; font-weight: 600; }
+  .side small { align-self: start; margin-top: 2px; font-size: 14.5px; color: var(--t60); }
+  .side .org { grid-column: 1 / -1; margin-top: 20px; font-size: 15px; }
+
+  .more { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .more > * { grid-column: 1 / -1; }
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  .pager a { font-size: 18px; font-weight: 600; line-height: 1.5; }
+  .pager a:hover span { text-decoration: underline; }
+  .pager a + a { text-align: right; }
+  .pager small { display: block; font-size: 13.5px; font-weight: 400; color: var(--t60); }
+  .more .all { justify-self: start; margin-top: 20px; font-size: 13.5px; font-weight: 600; color: var(--link); }
+  .more .all:hover { text-decoration: underline; }
 
   /* ---------- Footer (same as the app's PublicLayout) ---------- */
   footer { border-top: 2px solid var(--yellow); background: var(--navy); color: #fff; }
@@ -135,13 +150,17 @@
   .sfoot-bot div { display: flex; gap: 20px; }
 
   @media (max-width: 900px) {
-    .teams { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 20px; }
-    .team:nth-child(even) { top: 0; }
+    .hero-in, .dept, .more { grid-template-columns: minmax(0, 1fr); }
+    .side { max-width: 420px; margin-top: 28px; }
   }
   @media (max-width: 640px) {
-    .team { gap: 18px; }
-    .team > .av { width: 72px; height: 72px; font-size: 22px; }
-    .team h3 { font-size: 22px; }
+    .say { grid-template-columns: minmax(0, 1fr); padding: 22px 4px; }
+    .say .go { display: none; }
+    .say h3 .by { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; margin-top: 6px; }
+    .say h3 .pair { display: inline-flex; align-items: center; gap: 10px; }
+    .say h3 .av { width: 36px; height: 36px; margin: 0; }
+    .hero-in { padding-left: 16px; padding-right: 16px; }
+    .side { max-width: none; }
     .site-top, .site-search { padding-left: 16px; padding-right: 16px; }
     .masthead .name { font-size: clamp(28px, 9vw, 36px); }
     .nav ul { justify-content: flex-start; gap: 24px; padding: 12px 16px; }
@@ -153,6 +172,29 @@
     .list-tools { flex-direction: column; align-items: stretch; }
     .find { width: 100%; }
   }
+
+  /* Small finishing touches: a yellow marker on the name, round arrows, softer photo edges */
+  .say h3 a { padding-bottom: 2px; background: linear-gradient(var(--yellow), var(--yellow)) left bottom / 0 3px no-repeat; transition: background-size .25s ease; }
+  .say:hover h3 a, .say:focus-within h3 a { background-size: 100% 3px; }
+  .say h3 .av { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--border); }
+  .say { grid-template-columns: minmax(0, 1fr) 42px; }
+  .say .go { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 50%; background: #fff; font-size: 18px; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+  .say:hover .go, .say:focus-within .go { border-color: var(--navy); background: var(--navy); color: #fff; transform: translateX(4px); }
+  .hero-in > h1 { grid-column: 1 / -1; }
+  .hero h1::after { content: ""; display: block; width: 64px; height: 4px; margin-top: 14px; border-radius: 2px; background: var(--yellow); }
+  .hero .lede { margin-top: 18px; }
+  .side .av { box-shadow: 0 0 0 3px #fff; }
+  .side .org { padding: 11px 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--navy); text-align: center; transition: border-color .15s; }
+  .side .org:hover { border-color: var(--navy); text-decoration: none; }
+  .pager a { flex: 0 1 340px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 12px; transition: border-color .15s, background .15s; }
+  .pager a:hover { border-color: var(--navy); background: var(--subtle); }
+  .pager a:hover span { text-decoration: none; }
+  @media (max-width: 640px) {
+    .say { grid-template-columns: minmax(0, 1fr); }
+    .say .go { display: none; }
+    .pager a { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .say h3 a, .say .go { transition: none; } }
 </style>
 </head>
 <body>
@@ -366,23 +408,24 @@
   }
 
   function results(shown) {
-    return '<ul class="teams">' + shown.map(function (d) {
+    return '<ul class="says">' + shown.map(function (d) {
       var lead = byId(d, d.lead);
-      return '<li class="team">' + avatar(lead) + '<div><h3><a href="#/' + d.slug + '">' + esc(d.name) + '</a></h3><p>' + esc(d.summary) + '</p>' +
-        '<p class="led">Team lead: <b>' + esc(lead.name) + '</b>, ' + esc(lead.title) + '</p></div></li>';
+      return '<li class="say"><div><h3><a href="#/' + d.slug + '">' + esc(d.name) + '</a> <span class="by"><i>is led by</i> <span class="pair">' + avatar(lead) + '<b>' + esc(lead.name) + '</b></span></span></h3><p>' + esc(d.summary) + '</p></div>' +
+        '<span class="go" aria-hidden="true">\u2192</span></li>';
     }).join("") + '</ul>';
   }
 
   function renderDetail(d) {
     var lead = byId(d, d.lead);
+    var at = SORTED.indexOf(d), count = SORTED.length;
+    var prev = SORTED[(at + count - 1) % count], next = SORTED[(at + 1) % count];
     document.title = d.name + " | Departments | Cornerstone";
-    document.getElementById("banner").innerHTML = "";
-    view('<article class="story"><a class="back" href="#/">← Departments</a><h1>' + esc(d.name) + '</h1><p class="lede">' + esc(d.summary) + '</p>' +
-      aboutText(d) +
-      '<aside class="signed" aria-label="Team lead">' + avatar(lead) + '<div><span class="k">Team lead</span><b>' + esc(lead.name) + '</b><small>' + esc(lead.title) + '</small></div>' + orgLink(lead, "View org chart", "btn") + '</aside>' +
-      '<nav class="also" aria-label="Other departments"><h2>Other departments</h2><p>' +
-        SORTED.filter(function (o) { return o !== d; }).map(function (o) { return '<a href="#/' + o.slug + '">' + esc(o.name) + '</a>'; }).join(" ") +
-      '</p><a class="all" href="#/">View all →</a></nav>' + NOTE + '</article>');
+    document.getElementById("banner").innerHTML = '<header class="hero"><div class="hero-in"><a class="back" href="#/">\u2190 Departments</a><h1>' + esc(d.name) + '</h1><p class="lede">' + esc(d.summary) + '</p></div></header>';
+    view('<article class="dept"><section class="story"><h2>About the team</h2>' + aboutText(d) + '</section>' +
+      '<aside class="side"><h2>Team lead</h2>' + avatar(lead) + '<b>' + esc(lead.name) + '</b><small>' + esc(lead.title) + '</small>' + orgLink(lead, "View org chart") + '</aside></article>' +
+      '<section class="more"><h2>Other departments</h2><nav class="pager" aria-label="Other departments">' +
+        '<a href="#/' + prev.slug + '"><small>\u2190 Previous</small><span>' + esc(prev.name) + '</span></a><a href="#/' + next.slug + '"><small>Next \u2192</small><span>' + esc(next.name) + '</span></a>' +
+      '</nav><a class="all" href="#/">View all \u2192</a>' + NOTE + '</section>');
   }
 
   function render() {
